@@ -1,0 +1,35 @@
+; ============================================================
+; Energy Minimization - Steepest Descent
+; For GAFF2 force field (sobtop generated)
+; ============================================================
+integrator          = steep
+emtol               = 1000.0    ; kJ/mol/nm, stop when max force < this
+emstep              = 0.01      ; nm, initial step size
+nsteps              = 50000     ; max iterations
+
+; Output
+nstxout             = 500
+nstlog              = 500
+nstenergy           = 500
+
+; Neighbor searching
+cutoff-scheme       = Verlet
+nstlist             = 10
+ns_type             = grid
+
+; Electrostatics
+coulombtype         = PME
+rcoulomb            = 1.0       ; nm (AMBER/GAFF2 standard)
+pme_order           = 4
+fourierspacing      = 0.12
+
+; Van der Waals
+vdwtype             = Cut-off
+rvdw                = 1.0       ; nm
+DispCorr            = EnerPres  ; long-range dispersion correction
+
+; Constraints (none for EM)
+constraints         = none
+
+; PBC
+pbc                 = xyz

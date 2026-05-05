@@ -1,0 +1,14 @@
+tolerance 2.0
+filetype pdb
+output 04_packmol/system_packed.pdb
+
+# Replace molecule names, counts, and box dimensions.
+structure 01_structures/prepared/molecule_a.pdb
+  number 1
+  inside box 0. 0. 0. 60. 60. 60.
+end structure
+
+structure 01_structures/prepared/solvent.pdb
+  number 1000
+  inside box 0. 0. 0. 60. 60. 60.
+end structure

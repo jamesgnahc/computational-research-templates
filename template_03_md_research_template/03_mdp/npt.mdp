@@ -1,0 +1,54 @@
+; ============================================================
+; NPT Equilibration - 300 K, 1 bar, 2 ns
+; For GAFF2 force field (sobtop generated)
+; ============================================================
+integrator          = md
+dt                  = 0.002     ; 2 fs
+nsteps              = 1000000   ; 2 ns
+
+; Output
+nstxout-compressed  = 5000      ; save every 10 ps
+nstlog              = 5000
+nstenergy           = 5000
+
+; Neighbor searching
+cutoff-scheme       = Verlet
+nstlist             = 20
+ns_type             = grid
+
+; Electrostatics
+coulombtype         = PME
+rcoulomb            = 1.0
+pme_order           = 4
+fourierspacing      = 0.12
+
+; Van der Waals
+vdwtype             = Cut-off
+rvdw                = 1.0
+DispCorr            = EnerPres
+
+; Temperature coupling
+tcoupl              = V-rescale
+tc-grps             = System
+tau_t               = 0.1
+ref_t               = 300
+
+; Pressure coupling
+pcoupl              = C-rescale  ; GROMACS 2021+ recommended for equilibration
+pcoupltype          = isotropic
+tau_p               = 5.0        ; ps
+ref_p               = 1.0        ; bar
+compressibility     = 4.5e-5     ; 1/bar (water)
+
+; Constraints
+constraints         = h-bonds
+constraint_algorithm = lincs
+lincs_iter          = 1
+lincs_order         = 4
+
+; Velocity generation (continue from NVT)
+gen_vel             = no
+continuation        = yes
+
+; PBC
+pbc                 = xyz

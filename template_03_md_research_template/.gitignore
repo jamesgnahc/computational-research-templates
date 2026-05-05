@@ -1,0 +1,27 @@
+# GROMACS heavy/binary outputs
+*.xtc
+*.trr
+*.tpr
+*.edr
+*.cpt
+*.xpm
+
+# Quantum chemistry heavy outputs
+*.gbw
+*.cube
+*.densities
+*.densitiesinfo
+*.cis
+
+# Temporary/editor files
+*~
+\#*\#
+*.bak
+*.tmp
+
+# Python cache
+__pycache__/
+*.pyc
+
+# Keep folder placeholders
+!.gitkeep

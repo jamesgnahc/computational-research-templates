@@ -1,0 +1,46 @@
+project:
+  title: ""
+  short_name: ""
+  date_started: ""
+  owner: ""
+
+system:
+  description: ""
+  molecules:
+    - name: ""
+      role: ""
+      count: 0
+      charge: 0
+      source_structure: ""
+  solvent: "water"
+  ions: ""
+  box:
+    type: "cubic"
+    size_nm: ""
+
+force_field:
+  main: "GAFF2"
+  water_model: ""
+  topology_tool: "sobtop"
+  charge_method: ""
+
+md_protocol:
+  temperature_K: 300
+  pressure_bar: 1
+  em: "steepest descent"
+  nvt_time: "200 ps"
+  npt_time: "2 ns"
+  production_time: "100 ns"
+
+analysis_targets:
+  - convergence
+  - rdf
+  - contacts
+  - hydrogen_bonds
+  - water_exclusion
+
+reproducibility:
+  gromacs_version: ""
+  packmol_version: ""
+  python_version: ""
+  notes: ""

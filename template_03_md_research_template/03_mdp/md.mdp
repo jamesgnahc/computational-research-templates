@@ -1,0 +1,54 @@
+; ============================================================
+; Production MD - 300 K, 1 bar, 100 ns
+; For GAFF2 force field (sobtop generated)
+; ============================================================
+integrator          = md
+dt                  = 0.002     ; 2 fs
+nsteps              = 50000000  ; 100 ns
+
+; Output
+nstxout-compressed  = 25000     ; save every 50 ps (2000 frames total)
+nstlog              = 25000
+nstenergy           = 25000
+
+; Neighbor searching
+cutoff-scheme       = Verlet
+nstlist             = 20
+ns_type             = grid
+
+; Electrostatics
+coulombtype         = PME
+rcoulomb            = 1.0
+pme_order           = 4
+fourierspacing      = 0.12
+
+; Van der Waals
+vdwtype             = Cut-off
+rvdw                = 1.0
+DispCorr            = EnerPres
+
+; Temperature coupling
+tcoupl              = V-rescale
+tc-grps             = System
+tau_t               = 0.1
+ref_t               = 300
+
+; Pressure coupling
+pcoupl              = Parrinello-Rahman  ; for production runs
+pcoupltype          = isotropic
+tau_p               = 5.0
+ref_p               = 1.0
+compressibility     = 4.5e-5
+
+; Constraints
+constraints         = h-bonds
+constraint_algorithm = lincs
+lincs_iter          = 1
+lincs_order         = 4
+
+; Velocity generation (continue from NPT)
+gen_vel             = no
+continuation        = yes
+
+; PBC
+pbc                 = xyz
